@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        width: 260px;
+        margin: 0;
+        font-family: -apple-system, system-ui, sans-serif;
+        background: #0f766e;
+        color: #fff;
+      }
+      .wrap { padding: 16px; }
+      h1 { font-size: 16px; margin: 0 0 4px; }
+      .sub { font-size: 12px; opacity: 0.85; margin-bottom: 14px; }
+      button {
+        width: 100%;
+        padding: 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #fff;
+        color: #0f766e;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        margin-bottom: 8px;
+      }
+      button.secondary { background: rgba(255,255,255,0.15); color: #fff; }
+      .row {
+        display: flex; align-items: center; justify-content: space-between;
+        font-size: 13px; margin-bottom: 10px;
+      }
+      .status { font-size: 12px; opacity: 0.85; min-height: 16px; }
+      .switch { position: relative; width: 40px; height: 22px; }
+      .switch input { display: none; }
+      .slider {
+        position: absolute; inset: 0; background: rgba(255,255,255,0.3);
+        border-radius: 22px; transition: .2s; cursor: pointer;
+      }
+      .slider::before {
+        content: ""; position: absolute; width: 18px; height: 18px;
+        left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: .2s;
+      }
+      input:checked + .slider { background: #34d399; }
+      input:checked + .slider::before { transform: translateX(18px); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>₸ Цены в тенге</h1>
+      <div class="sub">Пересчёт цен по актуальному курсу</div>
+
+      <div class="row">
+        <span>Авто на всех страницах</span>
+        <label class="switch">
+          <input type="checkbox" id="enabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button id="convert">Конвертировать сейчас</button>
+      <button id="refresh" class="secondary">Обновить курс</button>
+      <div class="status" id="status"></div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
